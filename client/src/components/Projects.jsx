@@ -2,62 +2,86 @@ const projects = [
   {
     title: "VELORE – Timeless Elegance",
     description:
-      "A premium luxury watch e-commerce website developed using HTML, CSS and JavaScript.",
+      "A premium luxury watch e-commerce website with a sophisticated, elegant interface built purely with vanilla web technologies.",
     features: [
       "Responsive Design",
-      "Modern UI",
-      "Product Showcase",
+      "Luxury UI & Product Showcase",
       "Collections Section",
-      "Interactive Navigation",
+      "Smooth Interactive Navigation",
     ],
     tech: "HTML • CSS • JavaScript",
-    github: "#",
-    live: "#",
+    github: "https://github.com/Snehdeep06/VELORE---timeless-elegance",
+    live: null,
   },
   {
-    title: "Luxe – Fashion & Lifestyle",
+    title: "LUXE – Modern Fashion & Lifestyle",
     description:
-      "A modern fashion and lifestyle website featuring elegant layouts and responsive pages.",
+      "A modern luxury fashion and lifestyle e-commerce website focused on elegant design and smooth product presentation.",
     features: [
       "Responsive Layout",
-      "Collections",
+      "Product Collections & Cards",
       "Modern Landing Page",
-      "Product Cards",
-      "Interactive Sections",
+      "Smooth User Experience",
     ],
     tech: "HTML • CSS • JavaScript",
-    github: "#",
-    live: "#",
+    github: "https://github.com/Snehdeep06/Luxe---modern-fashion-and-lifestyle",
+    live: null,
   },
   {
-    title: "Nabha – Regional Language Learning Platform",
+    title: "Cyber Security Incident Reporting",
     description:
-      "A responsive web application designed to promote regional language learning.",
+      "A full-stack web platform for reporting, managing and tracking cybersecurity incidents with role-based access.",
     features: [
-      "Interactive UI",
-      "Responsive Design",
-      "Easy Navigation",
-      "React Components",
+      "Role-Based Dashboards (Admin / Analyst / Employee)",
+      "Incident Reporting & Management",
+      "Status Tracking with Charts",
+      "JWT Authentication",
     ],
-    tech: "React.js • CSS • JavaScript",
-    github: "#",
-    live: "#",
+    tech: "React.js • Node.js • Express.js • MongoDB",
+    github: "https://github.com/Snehdeep06/Cyber-security-incident-reporting",
+    live: null,
   },
   {
-    title: "Employee Management System",
+    title: "Sprouts & Beans – E-Commerce",
     description:
-      "A full-stack CRUD application for managing employee records.",
+      "A full-stack MERN e-commerce application for managing products and providing a complete online shopping experience.",
     features: [
-      "Create Employee",
-      "Update Employee",
-      "Delete Employee",
-      "Search Employee",
-      "MongoDB Database",
-      "REST APIs",
+      "Product Listing & Details",
+      "Shopping Cart",
+      "User Authentication",
+      "REST API Integration",
     ],
-    tech: "React • Node • Express • MongoDB",
-    github: "#",
-    live: "#",
+    tech: "React.js • Node.js • Express.js • MongoDB",
+    github: "https://github.com/Snehdeep06/Sprouts-Beans",
+    live: null,
+  },
+  {
+    title: "SkillSprint – Placement Prep",
+    description:
+      "A full-stack personal learning & project tracker to help students prepare for placements with an organized dashboard.",
+    features: [
+      "Course & Progress Tracker",
+      "Notes Management",
+      "Project Tracker with Charts",
+      "JWT Auth & Dark Mode",
+    ],
+    tech: "React.js • Vite • Tailwind CSS • Node.js • Express.js • MongoDB",
+    github: "https://github.com/Snehdeep06/Placement-prep",
+    live: null,
+  },
+  {
+    title: "Student Management System",
+    description:
+      "A web-based application for efficiently managing student information, records and data in an organized interface.",
+    features: [
+      "Student Records Management",
+      "Add / Edit / Delete Students",
+      "Organized Dashboard",
+      "Responsive Interface",
+    ],
+    tech: "HTML • CSS • JavaScript",
+    github: "https://github.com/Snehdeep06",
+    live: null,
   },
 ];
 
@@ -69,34 +93,52 @@ function Projects() {
         <h2>My Projects</h2>
       </div>
 
-      <div className="grid grid2">
+      <div className="projects-grid">
         {projects.map((project, index) => (
-          <div className="card" key={index}>
-            <h3>{project.title}</h3>
+          <div className="project-card" key={index}>
 
-            <p>{project.description}</p>
+            {/* Title */}
+            <h3 className="project-title">{project.title}</h3>
 
-            <strong>Features</strong>
+            {/* Description */}
+            <p className="project-desc">{project.description}</p>
 
-            <ul>
-              {project.features.map((feature, i) => (
-                <li key={i}>{feature}</li>
+            {/* Features */}
+            <p className="project-label">Features</p>
+            <ul className="project-features">
+              {project.features.map((f, i) => (
+                <li key={i}>{f}</li>
               ))}
             </ul>
 
-            <strong>Tech Stack</strong>
+            {/* Tech Stack */}
+            <p className="project-label">Tech Stack</p>
+            <p className="project-tech">{project.tech}</p>
 
-            <p>{project.tech}</p>
-
-            <div className="btns">
-              <a href={project.github} className="btn">
-                GitHub
-              </a>
-
-              <a href={project.live} className="btn">
-                Live Demo
-              </a>
+            {/* Buttons */}
+            <div className="project-btns">
+              {project.github && (
+                <a
+                  href={project.github}
+                  className="proj-btn proj-btn--gh"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub
+                </a>
+              )}
+              {project.live && (
+                <a
+                  href={project.live}
+                  className="proj-btn proj-btn--live"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Live Demo
+                </a>
+              )}
             </div>
+
           </div>
         ))}
       </div>
